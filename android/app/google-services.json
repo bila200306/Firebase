@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "533830085897",
+    "project_id": "flutter-projek-malam",
+    "storage_bucket": "flutter-projek-malam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:533830085897:android:750389c52e237d259277d8",
+        "android_client_info": {
+          "package_name": "com.example.latihan_firebase"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "533830085897-j79gr77uqn2dlg9sod4ua7folg0jcq0h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGFK3tzzxHA7ORq4DNw8QnYB4qEz4rukQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "533830085897-j79gr77uqn2dlg9sod4ua7folg0jcq0h.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
