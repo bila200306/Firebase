@@ -1,120 +1,84 @@
-Latihan Firebase
+
+# Latihan Firebase
 
 Project percobaan implementasi Firebase pada aplikasi Flutter dengan menggunakan Firebase Authentication dan Firebase Cloud Messaging (FCM).
 
 Project ini dibuat untuk mempelajari proses autentikasi pengguna serta pengiriman push notification melalui Postman dan Backend PHP menggunakan Firebase Cloud Messaging HTTP v1 API.
 
-Identitas Mahasiswa
+## Identitas Mahasiswa
 
-Keterangan
+| Keterangan | Data |
+|---|---|
+| Nama | Nabila Innas |
+| NIM | 1124160217 |
+| Program Studi | Software Engineering |
 
-Data
+## Fitur Aplikasi
 
-Nama
+- Autentikasi pengguna menggunakan Firebase Authentication.
+- Menampilkan informasi pengguna setelah login.
+- Menampilkan foto profil pengguna.
+- Memantau status autentikasi pengguna.
+- Mendapatkan FCM Token dari perangkat.
+- Menerima push notification dari Firebase Cloud Messaging.
+- Menangani notifikasi ketika aplikasi berada di foreground dan background.
+- Pengiriman notifikasi menggunakan Postman.
+- Pengiriman notifikasi menggunakan Backend PHP.
 
-Nabila Innas
+## Teknologi yang Digunakan
 
-NIM
+- Flutter
+- Dart
+- Firebase Authentication
+- Firebase Cloud Messaging (FCM)
+- Firebase HTTP v1 API
+- Postman
+- PHP 8.3
+- cURL
+- OpenSSL
 
-1124160217
+## Alur Pengiriman Notifikasi
 
+1. Pengguna melakukan login pada aplikasi Flutter.
+2. Aplikasi terhubung dengan Firebase.
+3. Aplikasi mendapatkan FCM Token dari perangkat.
+4. FCM Token digunakan sebagai tujuan pengiriman notifikasi.
+5. Pengiriman notifikasi dilakukan melalui Postman atau Backend PHP.
+6. Request diteruskan ke Firebase Cloud Messaging HTTP v1 API.
+7. Firebase memproses dan mengirimkan notifikasi ke perangkat.
+8. Notifikasi diterima dan ditampilkan pada perangkat Android.
 
-Program Studi
+## Hasil Pengujian
 
-Software Engineering
-
-Fitur Aplikasi
-
-Autentikasi pengguna menggunakan Firebase Authentication.
-
-Menampilkan informasi pengguna setelah login.
-
-Menampilkan foto profil pengguna.
-
-Memantau status autentikasi pengguna.
-
-Mendapatkan FCM Token dari perangkat.
-
-Menerima push notification dari Firebase Cloud Messaging.
-
-Menangani notifikasi ketika aplikasi berada di foreground dan background.
-
-Pengiriman notifikasi menggunakan Postman.
-
-Pengiriman notifikasi menggunakan Backend PHP.
-
-Teknologi yang Digunakan
-
-Flutter
-
-Dart
-
-Firebase Authentication
-
-Firebase Cloud Messaging (FCM)
-
-Firebase HTTP v1 API
-
-Postman
-
-PHP 8.3
-
-cURL
-
-OpenSSL
-
-Alur Pengiriman Notifikasi
-
-Pengguna melakukan login pada aplikasi Flutter.
-
-Aplikasi terhubung dengan Firebase.
-
-Aplikasi mendapatkan FCM Token dari perangkat.
-
-FCM Token digunakan sebagai tujuan pengiriman notifikasi.
-
-Pengiriman notifikasi dilakukan melalui Postman atau Backend PHP.
-
-Request diteruskan ke Firebase Cloud Messaging HTTP v1 API.
-
-Firebase memproses dan mengirimkan notifikasi ke perangkat.
-
-Notifikasi diterima dan ditampilkan pada perangkat Android.
-
-Hasil Pengujian
-
-1. Pengiriman Notifikasi Menggunakan Postman
-1. Firebase Authentication
+### 1. Firebase Authentication
 
 Pengujian dilakukan untuk memastikan proses autentikasi pengguna berhasil terhubung dengan Firebase Authentication.
 
 Tampilan halaman aplikasi:
 
-
-
-2. Informasi Profil Pengguna
+### 2. Informasi Profil Pengguna
 
 Aplikasi menampilkan informasi pengguna yang berhasil melakukan autentikasi, termasuk nama dan foto profil.
 
 Tampilan profil pengguna:
 
-
-
-3. Pengiriman Notifikasi Menggunakan Postman
+### 3. Pengiriman Notifikasi Menggunakan Postman
 
 Pengujian pengiriman push notification dilakukan menggunakan Postman melalui Firebase Cloud Messaging HTTP v1 API.
 
 Request pengiriman notifikasi:
-![Request Postman](screenshot/token.png)
-![Request Postman](screenshot/topic.png)
 
+![Request Postman](screenshots/token.png)
+
+![Request Postman](screenshots/topic.png)
 
 Hasil notifikasi pada aplikasi:
-![Request Postman](screenshot/one_devices.png)
-![Request Postman](screenshot/all_devices.png)
 
+![Notifikasi perangkat](screenshots/one_devices.png)
 
-4. Pengiriman Notifikasi Menggunakan Backend PHP
+![Notifikasi seluruh perangkat](screenshots/all_devices.png)
+
+### 4. Pengiriman Notifikasi Menggunakan Backend PHP
 
 Pengiriman notifikasi dilakukan melalui halaman Backend PHP yang terintegrasi dengan Firebase Cloud Messaging HTTP v1 API.
 
@@ -122,76 +86,87 @@ Backend PHP menggunakan Service Account untuk mendapatkan akses autentikasi sebe
 
 Tampilan Backend PHP:
 
-![Request Postman](screenshot/backend_token.png)
-![Request Postman](screenshot/backend_all.png)
+![Backend PHP](screenshots/backend_token.png)
 
+![Backend PHP](screenshots/backend_all.png)
 
 Hasil notifikasi pada aplikasi:
-![Request Postman](screenshot/notif_backend.png)
 
+![Notifikasi Backend](screenshots/notif_backend.png)
 
-5. Notifikasi pada Notification Panel
+### 5. Notifikasi pada Notification Panel
 
 Notifikasi yang dikirim melalui Postman dan Backend PHP ditampilkan pada notification panel perangkat Android.
 
 Tampilan notification panel:
-![Request Postman](screenshot/all.png)
 
-Cara Menjalankan Project
+![Notification Panel](screenshots/all.png)
+
+## Cara Menjalankan Project
 
 Pastikan perangkat sudah memiliki Flutter SDK dan konfigurasi Firebase yang sesuai.
 
-1. Install Dependencies
+### 1. Install Dependencies
 
 Jalankan perintah berikut pada terminal:
 
+```bash
 flutter pub get
+```
 
-2. Menjalankan Aplikasi Flutter
+### 2. Menjalankan Aplikasi Flutter
 
+```bash
 flutter run
+```
 
-3. Menjalankan Backend PHP
+### 3. Menjalankan Backend PHP
 
 Masuk ke folder PHP:
 
+```bash
 cd php
+```
 
 Jalankan server lokal:
 
+```bash
 php -S localhost:8000
+```
 
 Buka browser dan akses:
 
+```text
 http://localhost:8000
+```
 
-4. Konfigurasi Backend PHP
+### 4. Konfigurasi Backend PHP
 
-Pastikan file service-account.json sudah tersedia di folder PHP dan konfigurasi SSL sudah diatur pada php.ini.
+Pastikan file `service-account.json` sudah tersedia di folder PHP dan konfigurasi SSL sudah diatur pada `php.ini`.
 
-Catatan: File service-account.json berisi kredensial sensitif dan tidak boleh diunggah ke repository GitHub.
+Catatan: File `service-account.json` berisi kredensial sensitif dan tidak boleh diunggah ke repository GitHub.
 
-Struktur Folder
+## Struktur Folder
 
+```text
 latihan_firebase/
-│
 ├── android/
 ├── assets/
 ├── lib/
 │   ├── screens/
-│   │   └── screenshot/
+│   │   └── screenshots/
 │   ├── main.dart
 │   └── firebase_options.dart
-│
 ├── php/
 │   ├── index.php
+│   ├── .gitignore
 │   └── cacert.pem
-│
 ├── pubspec.yaml
 ├── .gitignore
 └── README.md
+```
 
-Kesimpulan
+## Kesimpulan
 
 Berdasarkan hasil pengujian, Firebase Authentication dan Firebase Cloud Messaging berhasil diimplementasikan pada aplikasi Flutter.
 
@@ -199,7 +174,9 @@ Proses autentikasi pengguna dapat dilakukan menggunakan Firebase Authentication,
 
 Notifikasi berhasil dikirim dan diterima oleh perangkat Android menggunakan FCM Token yang diperoleh dari aplikasi.
 
-Project: Latihan Firebase
-Framework: Flutter
-Backend: PHP
-Notification Service: Firebase Cloud Messaging
+---
+
+**Project:** Latihan Firebase  
+**Framework:** Flutter  
+**Backend:** PHP  
+**Notification Service:** Firebase Cloud Messaging
