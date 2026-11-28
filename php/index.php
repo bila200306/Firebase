@@ -49,7 +49,6 @@ function httpPost(string $url, string $body, array $headers): array
     }
 
     $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-
     curl_close($ch);
 
     return [$status, $response];
@@ -199,7 +198,7 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
         </select>
 
         <label>FCM Token / Nama Topic</label>
-        <textarea name="target" required placeholder="fsldq9bHQBK7lv6_cQndSu:APA91bERqeTNjW1n6-YzG8d9PxhUqiS2V0LTyBxh6TEnvnZqzXwILX6WA8FkKoXkx2EZt0NbgGN8yTGjtv_kdCVCxQ-qEQhYbnkWFDPughTEuXv5zS9q-Jo"><?= e($form['target']) ?></textarea>
+        <textarea name="target" required placeholder="Tempel FCM token, atau tulis: kelas"><?= e($form['target']) ?></textarea>
 
         <label>Judul</label>
         <input name="title" required value="<?= e($form['title']) ?>">
