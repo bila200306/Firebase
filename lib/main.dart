@@ -2,17 +2,24 @@ import 'package:flutter/material.dart';
 import 'firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'notification_service.dart';
+import 'fcm_token_card.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Inisialisasi Firebase
-  // Inisialisasi menggunakan opsi yang di-generate sesuai platform
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  //   await Firebase.initializeApp();
+
+  // Daftarkan handler untuk pesan saat aplikasi background / mati   // BARU
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   runApp(const MyApp());
+
+  // Inisialisasi notifikasi (izin, token, listener)                  // BARU
+  await NotificationService.init();
 }
+
 
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
@@ -21,12 +28,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Firebase Auth Simple',
+      navigatorKey: navigatorKey, // <-- BARU: agar bisa navigasi dari notifikasi
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
-      // Menggunakan StreamBuilder untuk mendeteksi status login
       home: const AuthWrapper(),
     );
+
   }
 }
 
@@ -175,7 +183,7 @@ class UserInfoScreen extends StatelessWidget {
           )
         ],
       ),
-      body: Center(
+      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
@@ -222,6 +230,8 @@ class UserInfoScreen extends StatelessWidget {
                       Text('Email Terverifikasi: ${user.emailVerified ? "Ya" : "Tidak"}'),
                       const SizedBox(height: 8),
                       Text('Terakhir Login: ${user.metadata.lastSignInTime.toString()}'),
+                      const SizedBox(height: 16),     // <-- BARU
+                      const FcmTokenCard(),           // <-- BARU
                     ],
                   ),
                 ),
