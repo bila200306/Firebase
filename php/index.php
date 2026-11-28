@@ -24,19 +24,34 @@ function base64url(string $data): string
 function httpPost(string $url, string $body, array $headers): array
 {
     $ch = curl_init($url);
+
     curl_setopt_array($ch, [
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => $body,
         CURLOPT_HTTPHEADER => $headers,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 30,
+
+        // Verifikasi sertifikat SSL tetap aktif
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+
+        // Gunakan sertifikat bawaan Windows
+        CURLOPT_SSL_OPTIONS => CURLSSLOPT_NATIVE_CA,
     ]);
+
     $response = curl_exec($ch);
+
     if ($response === false) {
-        throw new RuntimeException('cURL error: ' . curl_error($ch));
+        $error = curl_error($ch);
+        curl_close($ch);
+        throw new RuntimeException('cURL error: ' . $error);
     }
+
     $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
     curl_close($ch);
+
     return [$status, $response];
 }
 
