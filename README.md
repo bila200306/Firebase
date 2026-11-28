@@ -16,7 +16,7 @@ Nabila Innas
 
 NIM
 
-[Isi NIM]
+1124160217
 
 Program Studi
 
@@ -82,32 +82,18 @@ Notifikasi diterima dan ditampilkan pada perangkat Android.
 
 Hasil Pengujian
 
-1. Firebase Authentication
-
-Pengujian dilakukan untuk memastikan proses autentikasi pengguna berhasil terhubung dengan Firebase Authentication.
-
-Tampilan halaman aplikasi:
-
-
-
-2. Informasi Profil Pengguna
-
-Aplikasi menampilkan informasi pengguna yang berhasil melakukan autentikasi, termasuk nama dan foto profil.
-
-Tampilan profil pengguna:
-
-
-
-3. Pengiriman Notifikasi Menggunakan Postman
+1. Pengiriman Notifikasi Menggunakan Postman
 
 Pengujian pengiriman push notification dilakukan menggunakan Postman melalui Firebase Cloud Messaging HTTP v1 API.
 
 Request pengiriman notifikasi:
-
+![Request Postman](screenshots/token.png)
+![Request Postman](screenshots/topic.png)
 
 
 Hasil notifikasi pada aplikasi:
-
+![Request Postman](screenshots/one_devices.png)
+![Request Postman](screenshots/all_devices.png)
 
 
 4. Pengiriman Notifikasi Menggunakan Backend PHP
@@ -118,9 +104,12 @@ Backend PHP menggunakan Service Account untuk mendapatkan akses autentikasi sebe
 
 Tampilan Backend PHP:
 
+![Request Postman](screenshots/backend_token.png)
+![Request Postman](screenshots/backend_all.png)
 
 
 Hasil notifikasi pada aplikasi:
+![Request Postman](screenshots/notif_backend.png)
 
 
 
@@ -129,7 +118,7 @@ Hasil notifikasi pada aplikasi:
 Notifikasi yang dikirim melalui Postman dan Backend PHP ditampilkan pada notification panel perangkat Android.
 
 Tampilan notification panel:
-
+![Request Postman](screenshots/all.png)
 
 
 Cara Menjalankan Project
