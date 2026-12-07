@@ -6,263 +6,268 @@ class NotificationDetailScreen extends StatelessWidget {
 
   const NotificationDetailScreen({super.key, required this.data});
 
-  static const Color primaryColor = Color(0xFF064B99);
+// Color Pallet
+static const Color darkBrown = Color(0xFF5B4033);
+static const Color brown = Color(0xFF8B6B52);
+static const Color beige = Color(0xFFE9D8C8);
+static const Color cream = Color(0xFFF7F2EC);
+static const Color textDark = Color(0xFF33251E);
 
-  String getValue(String key, [String fallback = '']) {
-    return data[key]?.toString() ?? fallback;
-  }
+String getValue(String key, [String fallback ='']){
+  final value = data[key]?.toString().trim()?? '';
+  return value.isEmpty ? fallback : value;
+}
 
-  Future<void> openLink(BuildContext context, String url) async {
-    final uri = Uri.tryParse(url);
+// buka link
+Future<void> openLink(BuildContext context, String url) async{
+  final uri = Uri.tryParse(url);
 
+  try{
     if (uri != null &&
-        ['http', 'https'].contains(uri.scheme) &&
-        await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    ['http', 'https'].contains(uri.scheme) &&
+    await launchUrl(uri,
+    mode: LaunchMode.externalApplication,))
+    {
       return;
     }
-
-    if (context.mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Link tidak dapat dibuka')));
-    }
+  }catch (e) {
+    debugPrint('Gagal membuka link: $e');
   }
 
-  void showFullImage(BuildContext context, String imageUrl) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => Scaffold(
-          backgroundColor: Colors.black,
-          appBar: AppBar(
-            backgroundColor: Colors.black,
-            foregroundColor: Colors.white,
-            title: const Text(
-              'Lihat Gambar',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-          ),
-          body: Center(
-            child: InteractiveViewer(
-              minScale: 1,
-              maxScale: 5,
-              child: Image.network(imageUrl, fit: BoxFit.contain),
-            ),
-          ),
-        ),
+  if (context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Link tidak dapat dibuka.'),
       ),
     );
   }
+}
 
-  @override
-  Widget build(BuildContext context) {
-    final title = getValue('title', 'Notifikasi');
-    final body = getValue('body');
-    final category = getValue('kategori', 'Informasi');
-    final sender = getValue('sender', 'Global Institute');
-    final imageUrl = getValue('image_url');
-    final actionUrl = getValue('action_url');
-    final actionLabel = getValue('action_label', 'Lihat Selengkapnya');
-
-    return Scaffold(
-      backgroundColor: Colors.white,
-
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        foregroundColor: primaryColor,
-        surfaceTintColor: Colors.white,
-        title: const Text(
-          'Detail Notifikasi',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+// gambar fullscreen
+void showFullImage(BuildContext context, String imageUrl) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => Scaffold(
+        backgroundColor: Colors.black,
+        appBar: AppBar(
+          backgroundColor: Colors.black,
+          foregroundColor: Colors.white,
+          title: const Text('Lihat Gambar'),
+        ),
+        body: InteractiveViewer(
+          minScale: 1,
+          maxScale: 5,
+          child: SizedBox.expand(
+            child: Image.network(imageUrl,
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) => const Center(
+              child: Text('Gambar Gagal Dimuat',
+              style: TextStyle(color: Colors.white),
+              ),
+            ),
+            ),
+          ),
         ),
       ),
+    ),
+  );
+}
 
-      body: ListView(
-        padding: const EdgeInsets.all(20),
+@override
+Widget build(BuildContext context) {
+  final title = getValue('title', 'Notifikasi');
+  final body = getValue('body');
+  final category = getValue('Kategori', 'Informasi');
+  final sender = getValue('sender', 'Global Institute');
+  final imageUrl = getValue('image_url');
+  final actionUrl = getValue('action_url');
+  final actionLabel = getValue('action_label','Lihat Selengkapnya',);
+
+  return Scaffold(
+    backgroundColor: cream,
+    appBar: AppBar(
+      backgroundColor: darkBrown,
+      foregroundColor: Colors.white,
+      elevation: 0,
+      centerTitle: false,
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Informasi pengirim
-          Row(
-            children: [
-              const CircleAvatar(
-                radius: 24,
-                backgroundColor: primaryColor,
-                child: Icon(
-                  Icons.campaign_outlined,
-                  color: Colors.white,
-                  size: 26,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      sender,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: primaryColor,
-                      ),
-                    ),
-                    const Text(
-                      'Informasi Kampus',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.normal,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          const Text('Global Institute',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
-
-          const SizedBox(height: 24),
-
-          // Kategori notifikasi
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-              decoration: BoxDecoration(
-                color: const Color(0xFFEAF2FF),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                category.toUpperCase(),
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: primaryColor,
-                ),
-              ),
+          ),
+          Text('Informasi Kampus Terpercaya',
+          style: TextStyle(
+            fontSize: 11,
+            color: Colors.white.withValues(alpha: 0.75),
+          ),
+          ),
+        ],
+      ),
+    ),
+    
+  body: ListView(
+    padding: const EdgeInsets.fromLTRB(16,20,16,24),
+    children: [
+      Container(
+        padding: const EdgeInsets.all(22),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(22),
+          boxShadow: [
+            BoxShadow(
+              color: darkBrown.withValues(alpha: 0.06),
+              blurRadius: 15,
+              offset: const Offset(0, 5),
             ),
-          ),
-
-          const SizedBox(height: 14),
-
-          // Judul notifikasi
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF172033),
-              height: 1.3,
-            ),
-          ),
-
-          // Gambar notifikasi
-          if (imageUrl.isNotEmpty) ...[
-            const SizedBox(height: 20),
-
-            GestureDetector(
-              onTap: () => showFullImage(context, imageUrl),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.network(
-                  imageUrl,
-                  width: double.infinity,
-                  fit: BoxFit.fitWidth,
-                  loadingBuilder: (context, child, progress) {
-                    if (progress == null) return child;
-
-                    return const SizedBox(
-                      height: 200,
-                      child: Center(child: CircularProgressIndicator()),
-                    );
-                  },
-                  errorBuilder: (context, error, stackTrace) {
-                     debugPrint('[IMAGE] URL: $imageUrl');
-  debugPrint('[IMAGE] ERROR: $error');
-  debugPrint('[IMAGE] STACK: $stackTrace');
-                    return Container(
-                      height: 160,
-                      color: Colors.grey.shade100,
-                      child: const Center(
-                        child: Text(
-                          'Gambar tidak dapat dimuat',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.normal,
-                          ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: cream,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(Icons.account_balance_outlined,
+                  color: darkBrown,
+                  size: 25,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment : CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        sender,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: darkBrown,
                         ),
                       ),
-                    );
-                  },
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 8),
-
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.zoom_in, size: 18, color: Colors.grey),
-                SizedBox(width: 6),
-                Text(
-                  'Ketuk gambar untuk memperbesar',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.normal,
-                    color: Colors.grey,
+                      const SizedBox(height: 3),
+                      const Text(
+                        'Global Institute',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
-          ],
 
-          const SizedBox(height: 24),
-
-          // Isi caption
-          SelectableText(
-            body,
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.normal,
-              color: Color(0xFF344054),
-              height: 1.7,
-            ),
-          ),
-
-          const SizedBox(height: 24),
-        ],
-      ),
-
-      // Tombol aksi
-      bottomNavigationBar: actionUrl.isNotEmpty
-          ? SafeArea(
-              child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  border: Border(top: BorderSide(color: Colors.grey.shade200)),
-                ),
-                child: ElevatedButton.icon(
-                  onPressed: () => openLink(context, actionUrl),
-                  icon: const Icon(Icons.open_in_new),
-                  label: Text(
-                    actionLabel,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: primaryColor,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size(double.infinity, 52),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
+            const SizedBox(height: 25),
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14,
+                vertical: 8,
               ),
-            )
-          : null,
-    );
-  }
+              decoration: BoxDecoration(
+                color: beige.withValues(alpha: 0.55),
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.campaign_outlined,
+                    size: 17,
+                    color: darkBrown,
+                  ),
+                  const SizedBox(width: 7),
+                  Flexible(
+                    child: Text(
+                      category.toUpperCase(),
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: darkBrown,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 17),
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: textDark,
+                height: 1.35,
+              ),
+            ),
+
+            const SizedBox(height: 22),
+
+            if (imageUrl.isNotEmpty) ...[
+              GestureDetector(
+                onTap: () => showFullImage(context, imageUrl),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.network(
+                    imageUrl,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, progress){
+                      if (progress == null) 
+                        return child;
+
+                        return Container(
+                          height: 200,
+                          color: cream,
+                          child: const Center(
+                            child: CircularProgressIndicator(
+                              color: brown,
+                            ),
+                          ),
+                        );
+                      },
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          height: 160,
+                          color: cream,
+                          child: const Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.image_not_supported_outlined,
+                                size: 35,
+                                color: brown,
+                                ),
+                              ]
+                            )
+                          )
+                        );
+                      }
+                  )
+                )
+              )
+            ]
+          ]
+        )
+      )
+    ],
+  )
+  );
+}
 }
