@@ -1,0 +1,1 @@
+INSERT INTO devices(id, user_id, fcm_token,platform,device_name) VALUE (0,1,'fsldq9bHQBK7lv6_cQndSu:APA91bERqeTNjW1n6-YzG8d9PxhUqiS2V0LTyBxh6TEnvnZqzXwILX6WA8FkKoXkx2EZt0NbgGN8yTGjtv_kdCVCxQ-qEQhYbnkWFDPughTEuXv5zS9q-Jo', 'android', 'latihan_firebase');

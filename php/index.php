@@ -146,7 +146,7 @@ function sendNotification(array $form): array
 $form = [
     'target_type' => $_POST['target_type'] ?? 'token',
     'target' => $_POST['target'] ?? '',
-    'title' => $_POST['title'] ?? 'Halo Mahasiswa',
+    'title' => $_POST['title'] ?? 'Hallo Nabila',
     'body' => $_POST['body'] ?? 'Notifikasi dari web PHP',
     'image' => $_POST['image'] ?? '',
     'data' => $_POST['data'] ?? "kategori=pengumuman\nid_pesan=001",
