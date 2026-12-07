@@ -43,19 +43,40 @@ def _get_access_token() -> str:
     return creds.token
 
 
+
 def build_message(target_key: str, target_value: str, title: str, body: str,
                   image: str | None = None, data: dict | None = None) -> dict:
     """target_key = "token" atau "topic"."""
+
     message = {
         target_key: target_value,
-        "notification": {"title": title, "body": body},
-        "android": {"priority": "high", "notification": {"channel_id": CHANNEL_ID}},
+        "notification": {
+            "title": title,
+            "body": body
+        },
+        "android": {
+            "priority": "high",
+            "notification": {
+                "channel_id": CHANNEL_ID
+            }
+        },
     }
+
+    # Siapkan data tambahan untuk Flutter
+    data_payload = {
+        str(k): str(v) for k, v in (data or {}).items()
+    }
+
     if image:
+        # Gambar untuk notifikasi FCM
         message["notification"]["image"] = image
-    if data:
-        # FCM mewajibkan semua nilai di "data" berupa STRING
-        message["data"] = {str(k): str(v) for k, v in data.items()}
+
+        # URL gambar untuk halaman detail Flutter
+        data_payload["image_url"] = image
+
+    if data_payload:
+        message["data"] = data_payload
+
     return message
 
 

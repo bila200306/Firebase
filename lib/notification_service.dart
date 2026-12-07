@@ -134,6 +134,8 @@ class NotificationService {
 
   /// Gabungkan title, body, dan data menjadi satu Map.
   static Map<String, dynamic> _messageToMap(RemoteMessage message) {
+    debugPrint('[FCM] DATA: ${message.data}');
+    debugPrint('[FCM] IMAGE URL: ${message.data['image_url']}');
     return {
       'title': message.notification?.title ?? '-',
       'body': message.notification?.body ?? '-',
