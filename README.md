@@ -291,7 +291,7 @@ Dokumentasi hasil pengujian Web Admin dan tampilan detail notifikasi.
 
 ### 5. Tampilan Panel Notifikasi
 
-![Panel notifikasi](screenshots/panel.png)
+![Panel notifikasi](screenshots/panel.jpeg)
 
 ### 6. Tampilan Detail Notifikasi
 
