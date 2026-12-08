@@ -182,8 +182,7 @@ Notifikasi berhasil dikirim dan diterima oleh perangkat Android menggunakan FCM 
 **Notification Service:** Firebase Cloud Messaging
 
 
-#PERTEMUAN 10
-# Pertemuan 9 - Pengembangan Web Admin dan Notifikasi Dinamis
+# Pertemuan 10 - Pengembangan Web Admin dan Notifikasi Dinamis
 
 Pada pertemuan ini, project dikembangkan dengan menambahkan sistem **Web Admin** untuk mengelola dan mengirim push notification melalui **Firebase Cloud Messaging (FCM)**.
 
