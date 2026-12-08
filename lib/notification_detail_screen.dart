@@ -254,20 +254,63 @@ Widget build(BuildContext context) {
                                 size: 35,
                                 color: brown,
                                 ),
-                              ]
-                            )
-                          )
+                                SizedBox(height: 8),
+                                Text(
+                                  'Gambar Gagal Dimuat',
+                                  style: TextStyle(
+                                    color: brown,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         );
-                      }
-                  )
-                )
-              )
-            ]
-          ]
-        )
-      )
+                      },
+                  ),
+                ),
+              ),
+            ],
+
+            if (body.isNotEmpty)
+            Text(
+              body,
+              style: const TextStyle(
+                fontSize: 15,
+                color: Color(0xFF554A43),
+                height: 1.8,
+              ),
+            ),
+
+            const SizedBox(height: 25),
+            Divider(
+              color: beige.withValues(alpha: 0.8),
+              thickness: 1,
+            ),
+
+            const SizedBox(height: 12),
+            Row(children: [
+              const Icon(Icons.info_outline,
+              color: brown,
+              size: 19,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Informasi Resmi Dari Global Institute',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: darkBrown.withValues(alpha: 0.8),
+                  ),
+                ),
+              ),
+              ],
+              ),
+          ],
+        ),
+      ),
     ],
-  )
+  ),
   );
 }
 }

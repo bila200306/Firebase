@@ -1,97 +1,147 @@
-# Notification API + Web Admin (Python Flask + MySQL)
+# Pertemuan 9 - Pengembangan Web Admin dan Notifikasi Dinamis
 
-Backend untuk **Materi 8 (API Fundamental)** dan **Materi 9 (Flutter + API)**.
-Satu aplikasi Flask yang melayani dua client:
+Pada pertemuan ini, project dikembangkan dengan menambahkan sistem **Web Admin** untuk mengelola dan mengirim push notification melalui **Firebase Cloud Messaging (FCM)**.
 
+Pengembangan juga dilakukan pada halaman detail notifikasi Flutter agar dapat menampilkan informasi yang lebih lengkap, termasuk poster, deskripsi panjang, kategori, pengirim, dan tombol aksi.
+
+## Fitur Pengembangan
+
+### 1. Web Admin
+
+- Dashboard statistik jumlah user, device, notifikasi, dan notifikasi yang belum dibaca.
+- Menampilkan daftar pengguna yang terdaftar.
+- Menampilkan daftar perangkat (device).
+- Menampilkan riwayat notifikasi.
+- Mengirim notifikasi kepada satu user.
+- Mengirim notifikasi kepada semua user.
+- Mengirim notifikasi menggunakan FCM Topic.
+- Mengisi judul dan deskripsi notifikasi.
+- Menambahkan URL poster atau gambar pengumuman.
+- Menambahkan metadata notifikasi menggunakan format `key=value`.
+- Menampilkan hasil request dan response pengiriman notifikasi.
+
+### 2. Notifikasi dengan Konten Dinamis
+
+Notifikasi dapat memuat informasi yang lebih lengkap dan tidak terbatas pada judul serta pesan singkat.
+
+| Data           | Fungsi                     |
+| -------------- | -------------------------- |
+| `title`        | Judul notifikasi           |
+| `body`         | Isi caption atau deskripsi |
+| `image_url`    | URL poster atau gambar     |
+| `kategori`     | Kategori pengumuman        |
+| `sender`       | Nama pengirim informasi    |
+| `action_label` | Teks tombol aksi           |
+| `action_url`   | Link tujuan tombol aksi    |
+
+### 3. Halaman Detail Notifikasi Flutter
+
+Halaman detail notifikasi diperbarui dengan tampilan yang lebih informatif dan modern.
+
+- Menampilkan kategori notifikasi secara dinamis.
+- Menampilkan judul pengumuman.
+- Menampilkan nama pengirim.
+- Menampilkan poster atau gambar pengumuman.
+- Memperbesar gambar menggunakan `InteractiveViewer`.
+- Menampilkan caption atau deskripsi panjang.
+- Menampilkan tombol aksi berdasarkan data yang dikirim.
+- Membuka link eksternal melalui tombol aksi.
+- Menggunakan satu halaman detail untuk berbagai jenis pengumuman.
+
+### 4. Integrasi Web Admin, Backend, dan Firebase
+
+Alur pengiriman notifikasi:
+
+1. Admin membuka halaman Web Admin.
+2. Admin menentukan penerima notifikasi.
+3. Admin mengisi judul, poster, caption, dan data tambahan.
+4. Web Admin mengirimkan request ke API backend.
+5. Backend memvalidasi dan menyimpan data notifikasi ke database.
+6. Backend mengirimkan pesan melalui FCM HTTP v1 API.
+7. Firebase meneruskan notifikasi ke perangkat Flutter.
+8. Pengguna membuka notifikasi untuk melihat halaman detail.
+9. Aplikasi menampilkan konten berdasarkan data yang diterima.
+10. Pengguna dapat menekan tombol aksi untuk membuka link tujuan.
+
+## Teknologi yang Digunakan
+
+| Bagian   | Teknologi                                                        |
+| -------- | ---------------------------------------------------------------- |
+| Mobile   | Flutter, Dart, URL Launcher                                      |
+| Backend  | Python, Flask, Google Authentication, HTTP Requests              |
+| Database | MySQL                                                            |
+| Firebase | Firebase Authentication, Firebase Cloud Messaging (HTTP v1 API)  |
+
+## Struktur Konten Notifikasi
+
+Contoh metadata untuk pengumuman karier:
+
+```text
+kategori=Karier
+sender=Pusat Karier Global Institute
+action_label=Daftar Sekarang
+action_url=https://forms.gle/sTU8QJXiED8ScMUZ6
 ```
- Web Admin (browser) ──fetch + X-API-Key──────────┐
-                                                  ▼
-                                         Flask  /api/...  ──► MySQL (kampus_notif)
-                                                  ▲       └─► FCM ──► HP
- Aplikasi Flutter ──http + Bearer Firebase ID token┘
-```
 
-## Struktur
+Dengan sistem ini, admin dapat mengirim berbagai jenis informasi tanpa harus membuat halaman detail baru untuk setiap jenis pengumuman.
 
-```
-notification_api/
-├── app.py              ← titik masuk: daftar blueprint, error handler JSON
-├── config.py           ← membaca .env
-├── db.py               ← koneksi MySQL (PyMySQL) + query_all / query_one / execute
-├── auth.py             ← @require_api_key (web admin) & @require_firebase_user (Flutter)
-├── fcm.py              ← kirim ke FCM HTTP v1 (service account)
-├── responses.py        ← format JSON seragam {success, message, data}
-├── routes/
-│   ├── admin_api.py    ← /api/users, /api/devices, /api/notifications, /api/stats
-│   ├── mobile_api.py   ← /api/me/...  (profil, device, kotak masuk)
-│   └── web.py          ← halaman HTML web admin
-├── templates/          ← send, users, devices, history (data diambil via fetch)
-├── static/api.js       ← fungsi api() untuk memanggil API dari browser
-├── schema.sql          ← struktur database
-├── seed.sql            ← data contoh (opsional)
-├── Dockerfile, docker-compose.yml  ← alternatif menjalankan dengan Docker
-└── API_Postman_Collection.json
-```
+## Hasil Pengembangan
 
-## Menjalankan
+Dokumentasi hasil pengujian Web Admin dan tampilan detail notifikasi.
 
-1. **MySQL**: buka Laragon → *Start All*. Import `schema.sql`, lalu `seed.sql` (opsional),
-   lewat HeidiSQL/phpMyAdmin, atau:
-   ```bash
-   mysql -u root < schema.sql
-   mysql -u root < seed.sql
-   ```
-2. **Konfigurasi**: salin `.env.example` menjadi `.env`, lalu isi `ADMIN_API_KEY`.
-3. **Service account**: memakai `../notification_sender/service-account.json` (materi 7) secara otomatis,
-   atau taruh `service-account.json` di folder ini.
-4. **Install & jalankan**:
-   ```bash
-   cd notification_api
-   python -m venv venv
-   venv\Scripts\activate          # Windows  (Linux/macOS: source venv/bin/activate)
-   pip install -r requirements.txt
-   python app.py
-   ```
-5. Buka http://localhost:5000, isi **API Key** di kanan atas, lalu klik **Simpan**.
+### 1. Tampilan Web Admin dan Pengiriman Notifikasi
 
-Saat start, terminal mencetak alamat untuk emulator (`10.0.2.2`) dan untuk HP fisik (IP WiFi laptop).
+![Web Admin dan pengiriman notifikasi](screenshots/webAdmin.png)
 
-## Alternatif: Docker Compose (tanpa Laragon & venv)
+### 2. Tampilan Daftar Users
 
-Cukup **Docker Desktop**. MySQL, API, dan web admin berjalan dalam container.
+![Daftar users](screenshots/dataUser.png)
+
+### 3. Tampilan Daftar Devices
+
+![Daftar devices](screenshots/device.png)
+
+### 4. Tampilan Riwayat Notifikasi
+
+![Riwayat notifikasi](screenshots/riwayatNotif.png)
+
+### 5. Tampilan Panel Notifikasi
+
+![Panel notifikasi](screenshots/panel.png)
+
+### 6. Tampilan Detail Notifikasi
+
+![Detail notifikasi](screenshots/detailNotif.jpeg)
+
+
+## Kesimpulan Pertemuan 9
+
+Pada pertemuan ini, aplikasi dikembangkan dengan menambahkan Web Admin yang terintegrasi dengan backend Python Flask dan Firebase Cloud Messaging.
+
+Sistem notifikasi kini mendukung konten yang lebih dinamis, seperti poster, caption panjang, kategori, informasi pengirim, serta tombol aksi yang mengarahkan pengguna ke halaman eksternal.
+
+Pengembangan ini membuat sistem notifikasi lebih fleksibel karena admin dapat mengirim berbagai jenis pengumuman melalui Web Admin, sedangkan aplikasi Flutter menampilkan kontennya secara otomatis berdasarkan data yang diterima.
+
+---
+
+## Cara Menjalankan Project
+
+Pastikan Flutter SDK dan konfigurasi Firebase sudah tersedia.
+
+Install dependencies:
 
 ```bash
-cd notification_api
-copy .env.example .env          # Linux/macOS: cp .env.example .env  → isi ADMIN_API_KEY
-docker compose up --build       # Ctrl+C untuk berhenti
+flutter pub get
 ```
 
-| Service | Isi | Dari laptop |
-|---|---|---|
-| `db`  | MySQL 8.4. `schema.sql` + `seed.sql` di-import **otomatis** saat pertama kali | `127.0.0.1:3307`, user `root`, password `MYSQL_ROOT_PASSWORD` (default `rahasia`) |
-| `api` | Flask `app.py` (API + web admin) | http://localhost:5000, emulator `http://10.0.2.2:5000/api` |
+Jalankan aplikasi:
 
-- Folder ini di-mount ke container, jadi perubahan file `.py`/`html`/`js` langsung terpakai (Flask auto-restart).
-- `service-account.json` diberikan sebagai *Docker secret* (default `../notification_sender/service-account.json`, ubah lewat `SERVICE_ACCOUNT_PATH`), jadi tidak ikut masuk image. `.env` juga tidak ikut masuk image.
-- Port 3307 dipakai agar tidak bentrok dengan MySQL Laragon. Matikan `python app.py` lokal dulu karena sama-sama memakai port 5000.
+```bash
+flutter run
+```
 
-| Perintah | Fungsi |
-|---|---|
-| `docker compose up -d --build` | Jalankan di background |
-| `docker compose logs -f api` | Lihat log Flask |
-| `docker compose down` | Hentikan (data MySQL tetap ada) |
-| `docker compose down -v` | Hentikan + **hapus data**. Saat `up` berikutnya, `schema.sql`/`seed.sql` di-import ulang |
-| `docker compose exec db mysql -uroot -prahasia kampus_notif` | Masuk ke console MySQL |
+## Kesimpulan Project
 
-## Endpoint
+Project ini menunjukkan implementasi Firebase Authentication dan Firebase Cloud Messaging pada aplikasi Flutter, mulai dari autentikasi pengguna, pengelolaan FCM Token, hingga pengembangan sistem pengiriman notifikasi terintegrasi.
 
-| Untuk | Header | Endpoint |
-|---|---|---|
-| Umum | – | `GET /api/health` |
-| Web admin | `X-API-Key` | `GET /api/stats`, `GET/PUT/DELETE /api/users[/<id>]`, `GET /api/prodi`, `GET/DELETE /api/devices[/<id>]`, `GET/POST /api/notifications`, `GET /api/notifications/<id>` |
-| Aplikasi | `Authorization: Bearer <Firebase ID token>` | `POST /api/me/login`, `GET/PUT /api/me`, `POST/DELETE /api/me/devices`, `GET /api/me/notifications`, `PATCH /api/me/notifications/<id>/read`, `PATCH /api/me/notifications/read-all` |
-
-Rincian tiap endpoint ada di docstring `routes/admin_api.py` dan `routes/mobile_api.py`,
-dan contoh request ada di `API_Postman_Collection.json`.
-
-> ⚠️ `.env` dan `service-account.json` berisi rahasia. Keduanya sudah ada di `.gitignore`, jadi jangan dibagikan.
+Melalui pengembangan pada Pertemuan 8 dan Pertemuan 9, sistem notifikasi tidak hanya menampilkan pesan singkat, tetapi juga mampu menyampaikan informasi yang lebih lengkap dan interaktif melalui poster, deskripsi, serta tombol aksi.
