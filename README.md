@@ -298,7 +298,7 @@ Dokumentasi hasil pengujian Web Admin dan tampilan detail notifikasi.
 ![Detail notifikasi](screenshots/detailNotif.jpeg)
 
 
-## Kesimpulan Pertemuan 9
+## Kesimpulan Pertemuan 10
 
 Pada pertemuan ini, aplikasi dikembangkan dengan menambahkan Web Admin yang terintegrasi dengan backend Python Flask dan Firebase Cloud Messaging.
 
@@ -309,7 +309,7 @@ Pengembangan ini membuat sistem notifikasi lebih fleksibel karena admin dapat me
 ---
 
 
-# Pertemuan 10 - Pengelolaan Profil dan Push Notification
+# Pertemuan 11 - Pengelolaan Profil dan Push Notification
 
 Project ini merupakan pengembangan aplikasi mobile menggunakan Flutter yang terintegrasi dengan Firebase Authentication, Firebase Cloud Messaging (FCM), backend, database MySQL, dan Web Admin.
 
