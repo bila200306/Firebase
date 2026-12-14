@@ -325,7 +325,7 @@ Apabila informasi profil belum lengkap, aplikasi menampilkan pemberitahuan agar 
 
 **Dashboard sebelum profil dilengkapi**
 
-![Dashboard sebelum profil dilengkapi](screenshots/latihan_firebase/1.jpeg)
+![Dashboard sebelum profil dilengkapi](screenshots/1.jpeg)
 
 ### 2. Pemeriksaan Data User pada Web Admin
 
@@ -335,7 +335,7 @@ Admin dapat memeriksa informasi akun pengguna serta memastikan bahwa data penggu
 
 **Halaman Data User**
 
-![Halaman Data User](screenshots/latihan_firebase/2.1.png)
+![Halaman Data User](screenshots/2.1.png)
 
 ### 3. Pemeriksaan Device yang Terdaftar
 
@@ -345,7 +345,7 @@ Informasi perangkat mencakup identitas perangkat dan platform yang digunakan. Da
 
 **Daftar perangkat yang terdaftar**
 
-![Daftar device](screenshots/latihan_firebase/3.png)
+![Daftar device](screenshots/3.png)
 
 ### 4. Melengkapi Profil Pengguna
 
@@ -355,7 +355,7 @@ Data yang dapat dilengkapi meliputi NIM, program studi, dan angkatan. Setelah pr
 
 **Dashboard setelah profil dilengkapi**
 
-![Dashboard setelah profil dilengkapi](screenshots/latihan_firebase/4.jpg)
+![Dashboard setelah profil dilengkapi](screenshots/4.jpg)
 
 ### 5. Sinkronisasi Data Profil ke Web Admin
 
@@ -365,7 +365,7 @@ Data yang berhasil disimpan pada database kemudian dapat diperiksa kembali melal
 
 **Data User setelah diperbarui**
 
-![Data User setelah diperbarui](screenshots/latihan_firebase/5.png)
+![Data User setelah diperbarui](screenshots/5.png)
 
 ### 6. Pengiriman Push Notification melalui Web Admin
 
@@ -375,7 +375,7 @@ Setelah admin mengirimkan notifikasi, backend memproses permintaan dan meneruska
 
 **Form pengiriman notifikasi**
 
-![Form pengiriman notifikasi](screenshots/latihan_firebase/6.png)
+![Form pengiriman notifikasi](screenshots/6.png)
 
 ### 7. Penerimaan Notifikasi dalam Kondisi Foreground
 
@@ -385,7 +385,7 @@ Notifikasi akan ditampilkan melalui aplikasi sehingga pengguna dapat mengetahui 
 
 **Notifikasi saat foreground**
 
-![Notifikasi foreground](screenshots/latihan_firebase/7.jpg)
+![Notifikasi foreground](screenshots/7.jpg)
 
 ### 8. Penerimaan Notifikasi dalam Kondisi Background dan Terminated
 
@@ -395,7 +395,7 @@ Notifikasi yang dikirim melalui Firebase Cloud Messaging dapat ditampilkan pada 
 
 **Notifikasi pada notification panel**
 
-![Notifikasi notification panel](screenshots/latihan_firebase/8.jpg)
+![Notifikasi notification panel](screenshots/8.jpg)
 
 ### 9. Halaman Kotak Masuk Notifikasi
 
@@ -405,7 +405,7 @@ Pengguna dapat melihat daftar pesan serta membedakan notifikasi yang belum dibac
 
 **Halaman Kotak Masuk**
 
-![Kotak Masuk](screenshots/latihan_firebase/9.jpeg)
+![Kotak Masuk](screenshots/9.jpeg)
 
 ### 10. Detail Notifikasi dan Status Baca
 
@@ -415,7 +415,7 @@ Ketika notifikasi dibuka, sistem memperbarui status pesan menjadi sudah dibaca. 
 
 **Detail notifikasi**
 
-![Detail notifikasi](screenshots/latihan_firebase/10.png)
+![Detail notifikasi](screenshots/10.png)
 
 ### 11. Validasi NIM Pengguna
 
@@ -425,7 +425,7 @@ Apabila pengguna memasukkan NIM yang telah terdaftar, backend akan menolak permi
 
 **Pengujian validasi NIM**
 
-![Validasi NIM](screenshots/latihan_firebase/11.png)
+![Validasi NIM](screenshots/11.png)
 
 ### 12. Penanganan Ketika Backend Tidak Tersedia
 
@@ -435,7 +435,7 @@ Ketika pengguna membuka halaman Kotak Masuk, aplikasi menampilkan informasi kesa
 
 **Pengujian ketika backend tidak tersedia**
 
-![Backend tidak tersedia](screenshots/latihan_firebase/12.png)
+![Backend tidak tersedia](screenshots/12.png)
 
 ### 13. Pemeriksaan Device Setelah Logout
 
@@ -445,7 +445,7 @@ Admin dapat memeriksa halaman Device pada Web Admin untuk memastikan perangkat p
 
 **Device setelah pengguna logout**
 
-![Device setelah logout](screenshots/latihan_firebase/13.png)
+![Device setelah logout](screenshots/13.png)
 
 ### 14. Pengujian Notifikasi kepada Pengguna yang Logout
 
@@ -455,7 +455,7 @@ Pada kondisi ini, push notification tidak diterima oleh perangkat karena perangk
 
 **Notifikasi untuk pengguna yang logout**
 
-![Notifikasi pengguna logout](screenshots/latihan_firebase/14.png)
+![Notifikasi pengguna logout](screenshots/14.png)
 
 ## Checklist Pengujian
 
